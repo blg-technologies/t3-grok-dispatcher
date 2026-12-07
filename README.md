@@ -1,51 +1,55 @@
-Grok as the build partner for a two-person AI-run MSP
+# Grok as the build partner for a two-person AI-run MSP
+
 This repo holds the connector code behind the setup described below.
 
 BLG Technologies is a small managed services provider in Chicago. We handle IT, networking, AV and low-voltage work for small businesses, restaurants and nonprofits, with a team of two. To compete with shops ten times our size, we're building an AI office: a set of agents that write code, run tests, watch our clients' systems and do research, while we stay focused on clients.
 
 Grok is the piece that ties it together. It's our partner on everything we build and code: we plan and design with it, and then, as the dispatcher, it runs the work. It starts the agents, watches them, and reacts the moment something changes.
 
-Why Grok
-Real-time signal. An MSP lives on early warning: vendor outages, security advisories, firmware problems and product changes usually surface on X before they reach a status page or an email. We already run an X-based radar that flags these for us, and Grok is the natural brain for it.
-Event-driven, not polling. Our old setup kept a premium coding seat busy just checking whether builds were done. Grok wakes only when something happens, does one read and one action, and goes back to sleep.
-Context while it works. Grok's live view of X lets it pull in context our other tools can't see, like whether a vendor problem is already spreading, before it decides the next step on a build or a client issue.
+## Why Grok
+- Real-time signal. An MSP lives on early warning: vendor outages, security advisories, firmware problems and product changes usually surface on X before they reach a status page or an email. We already run an X-based radar that flags these for us, and Grok is the natural brain for it.
+- Event-driven, not polling. Our old setup kept a premium coding seat busy just checking whether builds were done. Grok wakes only when something happens, does one read and one action, and goes back to sleep.
+- Context while it works. Grok's live view of X lets it pull in context our other tools can't see, like whether a vendor problem is already spreading, before it decides the next step on a build or a client issue.
+
 A real example from this week: our local voice model kept failing the same tests, and we had been tuning prompts. One X search by Grok turned up a llama.cpp tool-calling fix merged that same night, the model makers' recommended settings (ours were off), and a warning about a tampered model file circulating online. Hours of guesswork became a short checklist. Now every new model we test starts with a Grok search of X for fixes before we touch a prompt.
 
-The lab
-Workbench PC: runs our coding agents in isolated threads. All heavy building and testing happens here.
-Mac Studio: runs local models for anything that touches client data, which never leaves our building.
-Mac mini: a job board and manager that hands out work and keeps the queue moving.
-NAS: backups, exports and anything client-related, off the cloud.
-Private network: every machine talks over Tailscale. Nothing is exposed to the internet.
+## The lab
+- Workbench PC: runs our coding agents in isolated threads. All heavy building and testing happens here.
+- Mac Studio: runs local models for anything that touches client data, which never leaves our building.
+- Mac mini: a job board and manager that hands out work and keeps the queue moving.
+- NAS: backups, exports and anything client-related, off the cloud.
+- Private network: every machine talks over Tailscale. Nothing is exposed to the internet.
 
-What Grok does in it
+## What Grok does in it
 Most builds start as a conversation. We work through the plan and design with Grok, and once we agree on it, Grok kicks off the agents, tracks every step, and comes back to us with results or decisions.
 
 We talk to Grok the way we already do, in the Grok app and on X. Behind it, Grok Bot reaches our lab through a custom connector: a locked-down door on the workbench, over Tailscale. It exposes a small set of tools and nothing else:
+- start, message and check agent threads
+- read and open pull requests
+- read seat and quota usage across our AI subscriptions
 
-start, message and check agent threads
-read and open pull requests
-read seat and quota usage across our AI subscriptions
 Grok has no shell, no file access, and no way into client data or the local-model machine. It runs under hard caps: a limit on live threads, and an automatic stop when any seat passes 90% of its quota.
 
 A tiny watcher on the workbench checks for events every 20 seconds at zero token cost. When a build finishes, fails or stalls, CI passes or fails, or a seat runs hot, it wakes Grok. Grok reads what happened and takes the next step: start the fix, kick off a review, open the PR, or flag us.
 
 We run Grok as a small team of bots, each with one job: our X radar bot watches for alerts, and a separate dispatcher bot runs builds. Each is always on through event triggers, so it's ready the moment something happens without burning usage while it waits. As the lab grows, we add a bot for a new job instead of overloading one.
 
-What we're building with it
-An AI phone assistant for restaurants that answers calls on a local model and hands off to staff. Grok orchestrates its build and test rounds.
-A guest WiFi portal we deploy to client sites.
-Client-facing automations, like a weekly TV listings guide for a hospitality client.
-Vendor and security watch: Grok turns real-time X chatter about the platforms our clients run on into alerts and a short morning summary, so we can call a client before they notice a problem.
-Research on demand: product comparisons, firmware histories and pricing checks for client quotes.
-Results we're measuring
+## What we're building with it
+- An AI phone assistant for restaurants that answers calls on a local model and hands off to staff. Grok orchestrates its build and test rounds.
+- A guest WiFi portal we deploy to client sites.
+- Client-facing automations, like a weekly TV listings guide for a hospitality client.
+- Vendor and security watch: Grok turns real-time X chatter about the platforms our clients run on into alerts and a short morning summary, so we can call a client before they notice a problem.
+- Research on demand: product comparisons, firmware histories and pricing checks for client quotes.
+
+## Results we're measuring
 We're starting a one-week trial that tracks premium-seat usage before and after Grok takes over build orchestration, and we'll publish the before-and-after numbers in this repo. Before, routine build-watching alone pushed one seat from 82% to 93% in a single day. The goal is to move all of that onto Grok's event-driven wakes.
 
-Why it matters beyond us
+## Why it matters beyond us
 Most small IT shops can't afford a dev team or a NOC. A setup like this, with Grok as the build partner and dispatcher, a few agents doing the work, and local models guarding client data, is a template any two-person MSP could run.
 
-Demo
-Coming soon: a 60-second clip of a build failing and Grok starting the fix.
+## Demo
+
+_Coming soon: a 60-second clip of a build failing and Grok starting the fix._
 
 # t3-grok-dispatcher
 
