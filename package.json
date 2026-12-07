@@ -1,0 +1,25 @@
+{
+  "name": "t3-grok-dispatcher",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Narrow Streamable HTTP MCP server and isolated credential/webhook relay that let Grok Bot dispatch and watch T3 Code build threads",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node bin/t3-grok-dispatcher.mjs",
+    "relay": "node bin/t3-grok-relay.mjs",
+    "test": "node --test test/config.test.mjs test/dispatcher.test.mjs test/relay-and-tools.test.mjs test/hardening.test.mjs test/isolation.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "@modelcontextprotocol/sdk@1.32.2": {
+      "cross-spawn": "7.1.2"
+    }
+  }
+}

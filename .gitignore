@@ -1,0 +1,10 @@
+node_modules/
+config.json
+relay-config.json
+*.local.json
+.env*
+*.pem
+tokens.json
+denylist.txt
+webhook.json
+jobboard-token

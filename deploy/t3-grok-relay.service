@@ -1,0 +1,36 @@
+# Example system service activated by t3-grok-relay.socket. It runs under an ephemeral DynamicUser UID and
+# inherits the listening socket on FD 3 (LISTEN_FDS=1), so the dispatcher's account can never read the
+# webhook config, the denylist, the job board token or its own config on disk (keep those files 0400 root:root).
+# StateDirectory= persists check_text and webhook rate-limit counters across restarts.
+# Replace every <placeholder>.
+[Unit]
+Description=t3-grok-relay: isolated credential, denylist and webhook relay for t3-grok-dispatcher
+Requires=t3-grok-relay.socket
+After=network-online.target t3-grok-relay.socket
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=t3-grok-relay
+StateDirectoryMode=0700
+WorkingDirectory=<install-dir>
+LoadCredential=config:/etc/t3-grok-dispatcher/relay-config.json
+LoadCredential=webhook:/etc/t3-grok-dispatcher/webhook.json
+LoadCredential=denylist:/etc/t3-grok-dispatcher/denylist.txt
+LoadCredential=jbtoken:/etc/t3-grok-dispatcher/jobboard-token
+ExecStart=/usr/bin/node <install-dir>/bin/t3-grok-relay.mjs
+Restart=on-failure
+# 66 denylist missing or empty, 78 unusable config (job board URL not https, loopback or a tailnet name): restarting cannot fix these.
+RestartPreventExitStatus=66 78
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

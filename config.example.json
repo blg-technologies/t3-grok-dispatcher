@@ -1,0 +1,84 @@
+{
+  "port": 8788,
+  "allowedHosts": ["<machine>.<tailnet>.ts.net:8443", "<machine>.<tailnet>.ts.net"],
+  "tailscaleCap": "<your-domain>/cap/t3-grok-dispatcher",
+  "tailscaleCapRole": "build-manager",
+  "botHostPrefix": "<bot-host-prefix>",
+  "botTag": "tag:<bot-tag>",
+
+  "tokensFile": "/etc/t3-grok-dispatcher/tokens.json",
+  "stateDir": "<state-dir>",
+  "relaySocketPath": "/run/t3-grok-relay/relay.sock",
+  "workerUser": "<t3-code-user>",
+  "workerGroup": null,
+
+  "t3Bin": "<path-to-t3-cli>",
+  "tailscaleBin": "<path-to-tailscale-cli>",
+  "ghReadBin": "<path-to-gh-read-wrapper>",
+  "ghPrBin": "<path-to-gh-pr-wrapper>",
+
+  "policyFile": "<path-to-t3code-policy.json>",
+  "projectsDir": "<projects-dir>",
+  "githubOwner": "<github-owner>",
+  "mergeApprovers": ["<github-login>"],
+  "originPins": { "<repo>": "https://github.com/<github-owner>/<repo>.git" },
+
+  "usageRepoDir": "<usage-repo-clone>",
+  "usage": {
+    "ref": "origin/main",
+    "primaryFile": "usage/primary-seat.json",
+    "reserveFile": "usage/reserve-seat.json",
+    "spendFile": "usage/api-spend.json",
+    "originUrl": "<usage-repo-origin-url>",
+    "reserveQuietWindowsUtc": []
+  },
+  "spendCaps": { "anthropicUsd": 0, "xaiUsd": 0 },
+
+  "providers": {
+    "claudeAgent": {
+      "role": "primary",
+      "driver": "claudeAgent",
+      "modelHints": ["claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]
+    },
+    "antigravity": {
+      "role": "subscription",
+      "driver": "antigravity",
+      "slugPrefix": "gemini-",
+      "modelHints": ["gemini-4-carbon", "gemini-4-neon", "gemini-4-hydrogen"]
+    },
+    "<reserve-instance-id>": {
+      "role": "reserve",
+      "driver": "claudeAgent",
+      "modelHints": ["claude-opus-5-5", "claude-sonnet-5-5"]
+    },
+    "<api-instance-id>": {
+      "role": "api_fallback",
+      "driver": "claudeAgent",
+      "modelHints": ["claude-opus-5-5", "claude-sonnet-5-5"]
+    },
+    "grok": {
+      "role": "api",
+      "driver": "grok",
+      "spendKey": "xaiUsd",
+      "modelHints": ["grok-4.7"]
+    }
+  },
+
+  "jobboard": {
+    "url": "<job-board-mcp-url>",
+    "caller": "build-manager",
+    "alertRepo": "<repo-for-alert-jobs>",
+    "models": ["opus", "sonnet", "fable", "gemini-neon", "gemini-carbon", "gemini-hydrogen"],
+    "privateBriefMarkers": []
+  },
+
+  "policy": {
+    "forbiddenProjects": ["<private-repo>"],
+    "productionRepos": ["<production-repo>"],
+    "noGithubAppRepos": [],
+    "protectedDirs": { "<repo-with-private-dirs>": ["<private-dir>"] },
+    "freeze": { "refPattern": null, "textPattern": null, "paths": [] },
+    "forbiddenPortRanges": [],
+    "sensitivePaths": ["~/.ssh", "~/.aws", "~/.config/gh", "~/.t3/userdata"]
+  }
+}

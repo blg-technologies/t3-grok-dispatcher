@@ -1,0 +1,23 @@
+# Example systemd --user unit for the dispatcher, run as its own account (README: "Worker isolation").
+# Replace every <placeholder>. The code runs read-only from a root-owned install directory.
+# Mount-namespace hardening (ProtectSystem=, PrivateTmp=, ReadWritePaths=) is left out because user units on
+# hosts that restrict unprivileged user namespaces fail to start with them; add them if your host allows it.
+[Unit]
+Description=t3-grok-dispatcher: narrow MCP server for Grok Bot (loopback, behind a Tailscale Serve door)
+
+[Service]
+Type=simple
+WorkingDirectory=<install-dir>
+Environment=HOME=%h
+Environment=T3_DISPATCHER_CONFIG=<config-dir>/config.json
+ExecStart=/usr/bin/node <install-dir>/bin/t3-grok-dispatcher.mjs
+Restart=always
+RestartSec=5
+# 64 bad bind/port, 66 relay denylist missing, 78 unusable config or a failed worker isolation check: restarting
+# cannot fix these. A relay that is down or slow exits 69 and is retried.
+RestartPreventExitStatus=64 66 78
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
