@@ -1,3 +1,23 @@
+Grok as the build partner for a two-person AI-run MSP
+This repo holds the connector code behind the setup described below.
+
+BLG Technologies is a small managed services provider in Chicago. We handle IT, networking, AV and low-voltage work for small businesses, restaurants and nonprofits, with a team of two. To compete with shops ten times our size, we're building an AI office: a set of agents that write code, run tests, watch our clients' systems and do research, while we stay focused on clients.
+
+Grok is the piece that ties it together. It's our partner on everything we build and code: we plan and design with it, and then, as the dispatcher, it runs the work. It starts the agents, watches them, and reacts the moment something changes.
+
+Why Grok
+Real-time signal. An MSP lives on early warning: vendor outages, security advisories, firmware problems and product changes usually surface on X before they reach a status page or an email. We already run an X-based radar that flags these for us, and Grok is the natural brain for it.
+Event-driven, not polling. Our old setup kept a premium coding seat busy just checking whether builds were done. Grok wakes only when something happens, does one read and one action, and goes back to sleep.
+Context while it works. Grok's live view of X lets it pull in context our other tools can't see, like whether a vendor problem is already spreading, before it decides the next step on a build or a client issue.
+A real example from this week: our local voice model kept failing the same tests, and we had been tuning prompts. One X search by Grok turned up a llama.cpp tool-calling fix merged that same night, the model makers' recommended settings (ours were off), and a warning about a tampered model file circulating online. Hours of guesswork became a short checklist. Now every new model we test starts with a Grok search of X for fixes before we touch a prompt.
+
+The lab
+Workbench PC: runs our coding agents in isolated threads. All heavy building and testing happens here.
+Mac Studio: runs local models for anything that touches client data, which never leaves our building.
+Mac mini: a job board and manager that hands out work and keeps the queue moving.
+NAS: backups, exports and anything client-related, off the cloud.
+Private network: every machine talks over Tailscale. Nothing is exposed to the internet.
+
 What Grok does in it
 Most builds start as a conversation. We work through the plan and design with Grok, and once we agree on it, Grok kicks off the agents, tracks every step, and comes back to us with results or decisions.
 
