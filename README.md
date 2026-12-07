@@ -1,3 +1,32 @@
+What Grok does in it
+Most builds start as a conversation. We work through the plan and design with Grok, and once we agree on it, Grok kicks off the agents, tracks every step, and comes back to us with results or decisions.
+
+We talk to Grok the way we already do, in the Grok app and on X. Behind it, Grok Bot reaches our lab through a custom connector: a locked-down door on the workbench, over Tailscale. It exposes a small set of tools and nothing else:
+
+start, message and check agent threads
+read and open pull requests
+read seat and quota usage across our AI subscriptions
+Grok has no shell, no file access, and no way into client data or the local-model machine. It runs under hard caps: a limit on live threads, and an automatic stop when any seat passes 90% of its quota.
+
+A tiny watcher on the workbench checks for events every 20 seconds at zero token cost. When a build finishes, fails or stalls, CI passes or fails, or a seat runs hot, it wakes Grok. Grok reads what happened and takes the next step: start the fix, kick off a review, open the PR, or flag us.
+
+We run Grok as a small team of bots, each with one job: our X radar bot watches for alerts, and a separate dispatcher bot runs builds. Each is always on through event triggers, so it's ready the moment something happens without burning usage while it waits. As the lab grows, we add a bot for a new job instead of overloading one.
+
+What we're building with it
+An AI phone assistant for restaurants that answers calls on a local model and hands off to staff. Grok orchestrates its build and test rounds.
+A guest WiFi portal we deploy to client sites.
+Client-facing automations, like a weekly TV listings guide for a hospitality client.
+Vendor and security watch: Grok turns real-time X chatter about the platforms our clients run on into alerts and a short morning summary, so we can call a client before they notice a problem.
+Research on demand: product comparisons, firmware histories and pricing checks for client quotes.
+Results we're measuring
+We're starting a one-week trial that tracks premium-seat usage before and after Grok takes over build orchestration, and we'll publish the before-and-after numbers in this repo. Before, routine build-watching alone pushed one seat from 82% to 93% in a single day. The goal is to move all of that onto Grok's event-driven wakes.
+
+Why it matters beyond us
+Most small IT shops can't afford a dev team or a NOC. A setup like this, with Grok as the build partner and dispatcher, a few agents doing the work, and local models guarding client data, is a template any two-person MSP could run.
+
+Demo
+Coming soon: a 60-second clip of a build failing and Grok starting the fix.
+
 # t3-grok-dispatcher
 
 > **Status: early.** This was built for one lab's setup and has run only there. Expect rough edges and breaking
